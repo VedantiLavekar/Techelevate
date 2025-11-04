@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <title>TechElevate Mock Test</title>
+    <style>
+      body {
+        background: url("/tech1/Techelevate/static/img/mock.webp") no-repeat
+          center center fixed;
+        background-size: cover;
+        font-family: "Segoe UI", sans-serif;
+        color: #fff;
+        margin: 0;
+        padding: 20px;
+      }
+      .navbar {
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .glass {
+        background: rgba(10, 38, 71, 0.6);
+        border-radius: 0;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      .nav-links li a {
+        text-decoration: none;
+        color: #fff;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        padding: 6px 12px;
+        border-radius: 8px;
+      }
+
+      .nav-links li a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #00bcd4;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .hamburger span {
+        height: 3px;
+        width: 25px;
+        background-color: #fff;
+        border-radius: 5px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          position: absolute;
+          top: 65px;
+          right: 30px;
+          background: rgba(10, 38, 71, 0.95);
+          padding: 20px;
+          border-radius: 12px;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+      }
+      .large-icon {
+        font-size: 1.4rem; /* Try 1.6rem or 2rem if you want bigger */
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 40px auto;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      h1 {
+        text-align: center;
+        color: #ffe600;
+        font-size: 36px;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 25px;
+        gap: 10px;
+      }
+
+      .tabs button {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border: 1px solid #444;
+        padding: 12px 20px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+      }
+
+      .tabs button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.05);
+      }
+
+      .tabs button.active {
+        background: #ffe600;
+        color: #000;
+        box-shadow: 0 0 10px #ffe600aa;
+      }
+
+      .question {
+        font-size: 20px;
+        margin: 20px 0 10px;
+        font-weight: 600;
+      }
+
+      .options label {
+        display: block;
+        margin: 8px 0;
+        padding: 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.08);
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .options label:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      input[type="radio"] {
+        margin-right: 10px;
+        transform: scale(1.2);
+      }
+
+      #submit {
+        display: block;
+        margin: 30px auto 10px;
+        padding: 12px 25px;
+        background: #ffe600;
+        color: #000;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: bold;
+        box-shadow: 0 0 15px #ffe600aa;
+        transition: background 0.3s;
+      }
+
+      #submit:hover {
+        background: #fff04b;
+      }
+
+      .correct {
+        color: #66ff99;
+        font-weight: bold;
+      }
+
+      .incorrect {
+        color: #ff6666;
+        font-weight: bold;
+      }
+
+      #result {
+        text-align: center;
+        margin: 25px 0 10px;
+        font-size: 22px;
+        font-weight: bold;
+        color: #ffffff;
+        text-shadow: 0 0 8px #f0db4f;
+      }
+
+      .correction {
+        background: rgba(255, 255, 255, 0.06);
+        border-left: 6px solid #ffe600;
+        margin: 15px 0;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 16px;
+      }
+
+      #time-left {
+        text-align: center;
+        font-size: 18px;
+        margin-bottom: 20px;
+        font-weight: 500;
+        color: #ffe600;
+      }
+
+      @media (max-width: 600px) {
+        .tabs {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .tabs button {
+          width: 80%;
+          font-size: 16px;
+        }
+
+        .container {
+          margin: 20px;
+          padding: 20px;
+        }
+
+        h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">TechElevate</div>
+      <ul class="nav-links" id="navLinks">
+        <li>
+          <a href="dash.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+        </li>
+        <li>
+          <a href="aboutus.html"><i class="fa-solid fa-info"></i> About Us</a>
+        </li>
+        <li>
+          <a href="contact.html"><i class="fa-solid fa-phone"></i> Contact</a>
+        </li>
+        <li>
+          <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+        </li>
+        <li>
+          <a href="profile.html"><i class="fa-solid fa-user large-icon"></i></a>
+        </li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+    <div class="container">
+      <h1>Mock Test</h1>
+      <div id="time-left">05:00</div>
+      <div class="tabs">
+        <button onclick="loadQuestions('cpp', event)" class="active">
+          C++
+        </button>
+        <button onclick="loadQuestions('java', event)">Java</button>
+        <button onclick="loadQuestions('python', event)">Python</button>
+        <button onclick="loadQuestions('frontend', event)">Frontend</button>
+        <button onclick="loadQuestions('backend', event)">Backend</button>
+        <button onclick="loadQuestions('web', event)">Web</button>
+        <button onclick="loadQuestions('fullstack', event)">Full Stack</button>
+        <button onclick="loadQuestions('appdev', event)">App Dev</button>
+        <button onclick="loadQuestions('ai', event)">AI</button>
+        <button onclick="loadQuestions('ml', event)">ML</button>
+        <button onclick="loadQuestions('ds', event)">DS</button>
+        <button onclick="loadQuestions('cloud', event)">Cloud</button>
+        <button onclick="loadQuestions('cyber', event)">Cybersecurity</button>
+        <button onclick="loadQuestions('devops', event)">DevOps</button>
+        <button onclick="loadQuestions('blockchain', event)">Blockchain</button>
+        <button onclick="loadQuestions('gamedev', event)">Game Dev</button>
+        <button onclick="loadQuestions('uiux', event)">UI/UX</button>
+      </div>
+
+      <div id="quiz-container"></div>
+      <div id="result"></div>
+    </div>
+
+    <script>
+      const data = {
+        cpp: [
+          {
+            q: "What is the size of int in C++?",
+            options: ["2 bytes", "4 bytes", "8 bytes", "Depends on system"],
+            answer: 1,
+          },
+          {
+            q: "Which operator cannot be overloaded?",
+            options: ["+", "=", "::", "[]"],
+            answer: 2,
+          },
+          {
+            q: "What is used to define a constant in C++?",
+            options: ["const", "#define", "Both", "None"],
+            answer: 2,
+          },
+          {
+            q: "Which keyword is used for exception handling?",
+            options: ["try", "throw", "catch", "All of these"],
+            answer: 3,
+          },
+          {
+            q: "What is the default access modifier in a class?",
+            options: ["public", "private", "protected", "none"],
+            answer: 1,
+          },
+        ],
+        java: [
+          {
+            q: "Which keyword is used to inherit a class in Java?",
+            options: ["super", "this", "extends", "implements"],
+            answer: 2,
+          },
+          {
+            q: "Which of these is not a Java feature?",
+            options: [
+              "Object-Oriented",
+              "Platform Dependent",
+              "Secure",
+              "Robust",
+            ],
+            answer: 1,
+          },
+          {
+            q: "What is JVM?",
+            options: [
+              "Java Virtual Machine",
+              "Java Very Main",
+              "Java Verified Mode",
+              "None",
+            ],
+            answer: 0,
+          },
+          {
+            q: "Which data type is used for a true/false value?",
+            options: ["int", "boolean", "byte", "double"],
+            answer: 1,
+          },
+          {
+            q: "Which method is the entry point for Java programs?",
+            options: ["main()", "start()", "init()", "run()"],
+            answer: 0,
+          },
+        ],
+        python: [
+          {
+            q: "What is the output of print(2 ** 3)?",
+            options: ["6", "8", "9", "5"],
+            answer: 1,
+          },
+          {
+            q: "Which keyword is used to define a function in Python?",
+            options: ["function", "fun", "def", "define"],
+            answer: 2,
+          },
+          {
+            q: "Which of these is a mutable data type?",
+            options: ["tuple", "list", "str", "int"],
+            answer: 1,
+          },
+          {
+            q: "How do you comment a single line?",
+            options: ["//", "#", "/* */", "--"],
+            answer: 1,
+          },
+          {
+            q: "What is the output of len([1,2,3])?",
+            options: ["2", "3", "1", "Error"],
+            answer: 1,
+          },
+        ],
+        frontend: [
+          {
+            q: "Which tag is used for inserting an image in HTML?",
+            options: ["<image>", "<img>", "<src>", "<pic>"],
+            answer: 1,
+          },
+          {
+            q: "What does CSS stand for?",
+            options: [
+              "Cascading Style Script",
+              "Color Style Sheet",
+              "Cascading Style Sheets",
+              "Creative Style System",
+            ],
+            answer: 2,
+          },
+          {
+            q: "Which is not a JavaScript framework?",
+            options: ["React", "Vue", "Angular", "Django"],
+            answer: 3,
+          },
+          {
+            q: "What is the default position of HTML elements?",
+            options: ["relative", "static", "absolute", "fixed"],
+            answer: 1,
+          },
+          {
+            q: "Which property is used to change text color in CSS?",
+            options: ["text-color", "font-color", "color", "textStyle"],
+            answer: 2,
+          },
+        ],
+        backend: [
+          {
+            q: "Which language is commonly used for backend development?",
+            options: ["HTML", "CSS", "JavaScript", "Python"],
+            answer: 3,
+          },
+          {
+            q: "Which of the following is a Node.js framework?",
+            options: ["React", "Flask", "Express", "Django"],
+            answer: 2,
+          },
+          {
+            q: "What does REST stand for?",
+            options: [
+              "Representational State Transfer",
+              "Remote State Terminal",
+              "Response System Transfer",
+              "Read Evaluate Send Transfer",
+            ],
+            answer: 0,
+          },
+          {
+            q: "Which database is NoSQL?",
+            options: ["MySQL", "PostgreSQL", "Oracle", "MongoDB"],
+            answer: 3,
+          },
+          {
+            q: "Which HTTP method is used to update data?",
+            options: ["GET", "POST", "PUT", "DELETE"],
+            answer: 2,
+          },
+        ],
+        web: [
+          {
+            q: "Which protocol is used for web communication?",
+            options: ["HTTP", "FTP", "SMTP", "TCP"],
+            answer: 0,
+          },
+          {
+            q: "What does the acronym URL stand for?",
+            options: [
+              "Uniform Resource Locator",
+              "Universal Record Locator",
+              "Universal Resource Link",
+              "Unique Resource Locator",
+            ],
+            answer: 0,
+          },
+          {
+            q: "Which is not a web browser?",
+            options: ["Chrome", "Firefox", "Safari", "Windows"],
+            answer: 3,
+          },
+          {
+            q: "Which language is used for structuring web pages?",
+            options: ["CSS", "JavaScript", "HTML", "Python"],
+            answer: 2,
+          },
+          {
+            q: "Which part of a website handles user interaction and experience?",
+            options: ["Backend", "Database", "Frontend", "Server"],
+            answer: 2,
+          },
+        ],
+
+        fullstack: [
+          {
+            q: "Which database is NoSQL?",
+            options: ["MySQL", "MongoDB", "PostgreSQL", "Oracle"],
+            answer: 1,
+          },
+          {
+            q: "Which tech is used for frontend?",
+            options: ["React", "Node.js", "Django", "Flask"],
+            answer: 0,
+          },
+          {
+            q: "What is REST API?",
+            options: [
+              "A database",
+              "A UI component",
+              "A communication protocol",
+              "A server",
+            ],
+            answer: 2,
+          },
+          {
+            q: "Which language is commonly used in both frontend and backend?",
+            options: ["Python", "Java", "JavaScript", "C++"],
+            answer: 2,
+          },
+          {
+            q: "Which HTTP method is used to create data?",
+            options: ["GET", "POST", "PUT", "DELETE"],
+            answer: 1,
+          },
+        ],
+        appdev: [
+          {
+            q: "What does APK stand for?",
+            options: [
+              "Android Package Kit",
+              "App Program Kernel",
+              "Application Package",
+              "Android Platform Kit",
+            ],
+            answer: 0,
+          },
+          {
+            q: "Which language is used for Android native development?",
+            options: ["Swift", "Java", "Kotlin", "Both 2 & 3"],
+            answer: 3,
+          },
+          {
+            q: "What is Flutter based on?",
+            options: ["React", "Vue", "Dart", "Java"],
+            answer: 2,
+          },
+          {
+            q: "Which platform uses Swift?",
+            options: ["Android", "Windows", "iOS", "Linux"],
+            answer: 2,
+          },
+          {
+            q: "Which IDE is popular for Android?",
+            options: ["Xcode", "Android Studio", "Visual Studio", "IntelliJ"],
+            answer: 1,
+          },
+        ],
+        ai: [
+          {
+            q: "Which of the following is the main goal of Artificial Intelligence?",
+            options: [
+              "To solve puzzles",
+              "To make computers faster",
+              "To mimic human intelligence",
+              "To improve hardware design",
+            ],
+            answer: 2,
+          },
+          {
+            q: "Which of the following is NOT a type of AI?",
+            options: [
+              "Reactive Machines",
+              "Limited Memory",
+              "Theory of Mind",
+              "Full Stack AI",
+            ],
+            answer: 3,
+          },
+          {
+            q: "What is the Turing Test used for?",
+            options: [
+              "To test machine performance",
+              "To evaluate human behavior",
+              "To determine if a machine can mimic human intelligence",
+              "To benchmark AI hardware",
+            ],
+            answer: 2,
+          },
+          {
+            q: "Which AI technique is inspired by the human brain?",
+            options: [
+              "Decision Trees",
+              "Artificial Neural Networks",
+              "Genetic Algorithms",
+              "Support Vector Machines",
+            ],
+            answer: 1,
+          },
+          {
+            q: "Which of the following is an example of Strong AI?",
+            options: [
+              "Siri",
+              "Google Assistant",
+              "Self-aware robot",
+              "Chatbot",
+            ],
+            answer: 2,
+          },
+        ],
+
+        ml: [
+          {
+            q: "Which of these is a type of Machine Learning?",
+            options: ["Supervised", "Organized", "Automated", "Predictive"],
+            answer: 0,
+          },
+          {
+            q: "Which algorithm is used for classification problems?",
+            options: [
+              "Linear Regression",
+              "K-Means",
+              "K-Nearest Neighbors",
+              "PCA",
+            ],
+            answer: 2,
+          },
+          {
+            q: "What is overfitting in Machine Learning?",
+            options: [
+              "Model is too simple",
+              "Model performs well on all data",
+              "Model performs well on training data but poorly on test data",
+              "None of the above",
+            ],
+            answer: 2,
+          },
+          {
+            q: "Which of these is a Python ML library?",
+            options: ["NumPy", "Pandas", "TensorFlow", "Matplotlib"],
+            answer: 2,
+          },
+          {
+            q: "Which metric is used to evaluate classification models?",
+            options: ["RMSE", "Accuracy", "MAE", "MSE"],
+            answer: 1,
+          },
+        ],
+
+        ds: [
+          {
+            q: "What is the first step in Data Science?",
+            options: [
+              "Data Visualization",
+              "Modeling",
+              "Data Collection",
+              "Prediction",
+            ],
+            answer: 2,
+          },
+          {
+            q: "Which of the following is used for data cleaning in Python?",
+            options: ["NumPy", "Matplotlib", "Pandas", "SciPy"],
+            answer: 2,
+          },
+          {
+            q: "Which graph is best for showing the distribution of a dataset?",
+            options: ["Line Chart", "Histogram", "Pie Chart", "Bar Chart"],
+            answer: 1,
+          },
+          {
+            q: "What does CSV stand for?",
+            options: [
+              "Common Separated Values",
+              "Comma Separated Values",
+              "Code Separated Values",
+              "Column Separated View",
+            ],
+            answer: 1,
+          },
+          {
+            q: "Which algorithm is commonly used in recommendation systems?",
+            options: [
+              "Linear Regression",
+              "Collaborative Filtering",
+              "Naive Bayes",
+              "K-Means",
+            ],
+            answer: 1,
+          },
+        ],
+        cloud: [
+          {
+            q: "Which is a cloud computing service model?",
+            options: ["PaaS", "SaaS", "IaaS", "All of these"],
+            answer: 3,
+          },
+          {
+            q: "AWS stands for?",
+            options: [
+              "Advanced Web Server",
+              "Amazon Web Services",
+              "App Web Service",
+              "None",
+            ],
+            answer: 1,
+          },
+          {
+            q: "Which company offers Azure?",
+            options: ["Google", "Amazon", "Microsoft", "IBM"],
+            answer: 2,
+          },
+          {
+            q: "Which is not a cloud provider?",
+            options: ["AWS", "Azure", "Google Cloud", "Oracle SQL"],
+            answer: 3,
+          },
+          {
+            q: "What is the full form of VM?",
+            options: [
+              "Virtual Model",
+              "Verified Machine",
+              "Virtual Machine",
+              "Virtual Module",
+            ],
+            answer: 2,
+          },
+        ],
+        cyber: [
+          {
+            q: "Which of these is a strong password?",
+            options: ["123456", "password", "Admin@123", "abcdef"],
+            answer: 2,
+          },
+          {
+            q: "Which attack involves encrypting files for ransom?",
+            options: ["Phishing", "DDoS", "Ransomware", "SQL Injection"],
+            answer: 2,
+          },
+          {
+            q: "HTTPS is secure because of?",
+            options: ["HTML", "JavaScript", "SSL/TLS", "Firewall"],
+            answer: 2,
+          },
+          {
+            q: "What is a firewall?",
+            options: ["Virus", "Security device", "Software bug", "None"],
+            answer: 1,
+          },
+          {
+            q: "Two-factor authentication includes?",
+            options: [
+              "Password only",
+              "Biometrics only",
+              "Password + OTP",
+              "Captcha",
+            ],
+            answer: 2,
+          },
+        ],
+        devops: [
+          {
+            q: "What does CI/CD stand for?",
+            options: [
+              "Code Integration / Code Deployment",
+              "Continuous Integration / Continuous Deployment",
+              "Critical Infrastructure / Continuous Delivery",
+              "None",
+            ],
+            answer: 1,
+          },
+          {
+            q: "Which tool is used for version control?",
+            options: ["Jenkins", "Git", "Docker", "Ansible"],
+            answer: 1,
+          },
+          {
+            q: "Docker is used for?",
+            options: ["CI", "Containers", "Monitoring", "Testing"],
+            answer: 1,
+          },
+          {
+            q: "What does YAML stand for?",
+            options: [
+              "Yet Another Markup Language",
+              "Your Application Markup Language",
+              "None",
+              "Yellow App Mark Language",
+            ],
+            answer: 0,
+          },
+          {
+            q: "Which is not a DevOps tool?",
+            options: ["Kubernetes", "Git", "Photoshop", "Jenkins"],
+            answer: 2,
+          },
+        ],
+        blockchain: [
+          {
+            q: "Blockchain is a type of?",
+            options: ["Database", "Protocol", "Network", "API"],
+            answer: 0,
+          },
+          {
+            q: "What is Bitcoin?",
+            options: ["Blockchain", "Cryptocurrency", "Company", "Protocol"],
+            answer: 1,
+          },
+          {
+            q: "Ethereum uses what for contracts?",
+            options: ["Java", "Solidity", "Python", "Swift"],
+            answer: 1,
+          },
+          {
+            q: "Which of these is decentralized?",
+            options: ["Central Bank", "PayPal", "Blockchain", "Bank Account"],
+            answer: 2,
+          },
+          {
+            q: "Block contains?",
+            options: [
+              "Header only",
+              "Transactions only",
+              "Header + Transactions",
+              "None",
+            ],
+            answer: 2,
+          },
+        ],
+        gamedev: [
+          {
+            q: "Which engine is used in Unity?",
+            options: ["Unreal", "Godot", "C#", "Unity Engine"],
+            answer: 3,
+          },
+          {
+            q: "Which language is used in Unity?",
+            options: ["Java", "C++", "C#", "Python"],
+            answer: 2,
+          },
+          {
+            q: "What is FPS in games?",
+            options: [
+              "First Person Shooter",
+              "Frame Per Second",
+              "File Processing Speed",
+              "Fast Player Setup",
+            ],
+            answer: 0,
+          },
+          {
+            q: "Which engine uses Blueprints?",
+            options: ["Unity", "Unreal", "Godot", "CryEngine"],
+            answer: 1,
+          },
+          {
+            q: "Which of the following is 2D engine?",
+            options: ["Unity", "Godot", "Unreal", "CryEngine"],
+            answer: 1,
+          },
+        ],
+        uiux: [
+          {
+            q: "What does UI stand for?",
+            options: [
+              "User Intelligence",
+              "User Interface",
+              "Universal Input",
+              "Unit Interface",
+            ],
+            answer: 1,
+          },
+          {
+            q: "UX stands for?",
+            options: [
+              "User Express",
+              "User Experience",
+              "Usage Exchange",
+              "User Explorer",
+            ],
+            answer: 1,
+          },
+          {
+            q: "Which tool is used for prototyping?",
+            options: ["Photoshop", "Illustrator", "Figma", "After Effects"],
+            answer: 2,
+          },
+          {
+            q: "Which is not a UX principle?",
+            options: ["Usability", "Consistency", "Performance", "Aesthetics"],
+            answer: 2,
+          },
+          {
+            q: "Wireframes are used for?",
+            options: [
+              "Frontend code",
+              "Backend flow",
+              "UI layout planning",
+              "Testing",
+            ],
+            answer: 2,
+          },
+        ],
+      };
+
+      let currentLang = "cpp";
+      let timerInterval;
+
+      function loadQuestions(lang, event) {
+        currentLang = lang;
+        clearInterval(timerInterval);
+        document
+          .querySelectorAll(".tabs button")
+          .forEach((btn) => btn.classList.remove("active"));
+        if (event && event.target) event.target.classList.add("active");
+
+        const quiz = document.getElementById("quiz-container");
+        const questions = data[lang];
+        let html = "";
+        questions.forEach((q, i) => {
+          html += `<div class="question">${i + 1}. ${
+            q.q
+          }</div><div class="options">`;
+          q.options.forEach((opt, j) => {
+            html += `<label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>`;
+          });
+          html += `</div>`;
+        });
+        html += `<button id="submit" onclick="submitQuiz()">Submit</button>`;
+        quiz.innerHTML = html;
+        document.getElementById("result").innerHTML = "";
+        startTimer();
+      }
+
+      function submitQuiz() {
+        const questions = data[currentLang];
+        let score = 0;
+        let feedback = "";
+
+        questions.forEach((q, i) => {
+          const radios = document.getElementsByName("q" + i);
+          let selected = -1;
+
+          for (const radio of radios) {
+            if (radio.checked) {
+              selected = parseInt(radio.value);
+              if (selected === q.answer) {
+                radio.parentElement.classList.add("correct");
+                score++;
+              } else {
+                radio.parentElement.classList.add("incorrect");
+              }
+            }
+            if (parseInt(radio.value) === q.answer) {
+              radio.parentElement.classList.add("correct");
+            }
+          }
+
+          if (selected !== q.answer) {
+            const correct = q.options[q.answer];
+            feedback += `<div class="correction"><strong>Q${i + 1}: ${
+              q.q
+            }</strong><br>Correct answer: <span style="color:lightgreen;">${correct}</span></div>`;
+          }
+        });
+
+        document.getElementById(
+          "result"
+        ).innerHTML = `You scored ${score} out of ${questions.length}`;
+        document.getElementById("quiz-container").innerHTML += feedback;
+        clearInterval(timerInterval);
+      }
+
+      function startTimer() {
+        let time = 300; // 5 minutes
+        timerInterval = setInterval(() => {
+          const minutes = Math.floor(time / 60);
+          const seconds = time % 60;
+          document.getElementById("time-left").textContent = `${String(
+            minutes
+          ).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+          if (time === 0) {
+            clearInterval(timerInterval);
+            submitQuiz();
+          }
+          time--;
+        }, 1000);
+      }
+
+      window.onload = () => {
+        loadQuestions(currentLang, {
+          target: document.querySelector(".tabs button"),
+        });
+      };
+    </script>
+  </body>
+</html>
